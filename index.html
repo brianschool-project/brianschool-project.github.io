@@ -1,0 +1,57 @@
+<style>
+  pre {
+  font-size: 100px;
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: black;
+  color: lime;
+  font-family: monospace;
+}
+
+</style>
+<pre>Time left: <span id="time"></span></pre>
+<script defer>
+  let given=prompt("format: 0000-00-00T00:00:00 (year, month (put 01-12, not 1-12), day, hour (military time, 15 means 3 pm, 00-23, not 1-24), minute, second)");
+function update() {
+  // Set the target date and time
+  const target = new Date(given);
+
+  // Get the current time
+  const now = new Date();
+
+  // Calculate the difference in milliseconds
+  let diff = target - now;
+
+  if (diff < 0) {
+    document.getElementById("time").innerText = "The event has passed!";
+    return;
+  }
+
+  // Convert difference to time components
+  const ms = diff % 1000;
+  diff = Math.floor(diff / 1000);
+  const s = diff % 60;
+  diff = Math.floor(diff / 60);
+  const m = diff % 60;
+  diff = Math.floor(diff / 60);
+  const h = diff % 24;
+  diff = Math.floor(diff / 24);
+  const d = diff % 30; // Approximate, you can improve for accuracy
+  const mo = Math.floor(diff / 30) % 12;
+  const y = Math.floor(diff / 365);
+
+  document.getElementById("time").innerText =
+    y + "y " + mo + "mo\n" +
+    d + "d " + h + "h\n" +
+    m + "m " + s + "s\n" +
+    ms + "ms";
+
+  requestAnimationFrame(update);
+}
+update();
+
+</script>
